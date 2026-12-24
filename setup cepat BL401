@@ -83,3 +83,24 @@ uci set wireless.LUNACOMP.disabled='0'
 
 uci commit wireless
 wifi reload
+
+
+uci set firewall.wan_ssh_allow='rule'
+uci set firewall.wan_ssh_allow.name='Allow-SSH-WAN'
+uci set firewall.wan_ssh_allow.src='wan'
+uci set firewall.wan_ssh_allow.proto='tcp'
+uci set firewall.wan_ssh_allow.dest_port='22'
+uci set firewall.wan_ssh_allow.target='ACCEPT'
+
+uci commit firewall
+/etc/init.d/firewall reload
+
+uci set firewall.wan_luci_allow='rule'
+uci set firewall.wan_luci_allow.name='Allow-LuCI-WAN'
+uci set firewall.wan_luci_allow.src='wan'
+uci set firewall.wan_luci_allow.proto='tcp'
+uci set firewall.wan_luci_allow.dest_port='80 443'
+uci set firewall.wan_luci_allow.target='ACCEPT'
+
+uci commit firewall
+/etc/init.d/firewall reload
