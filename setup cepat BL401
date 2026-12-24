@@ -35,7 +35,7 @@ uci commit dhcp
 /etc/init.d/firewall reload
 
 uci set network.WAN106='interface'
-uci set network.WAN106.ifname='eth0.106'
+uci set network.WAN106.ifname='eth0.103'
 uci set network.WAN106.proto='dhcp'
 uci set network.WAN106.hostname='LUNA'
 
