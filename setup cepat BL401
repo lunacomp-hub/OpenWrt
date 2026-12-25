@@ -52,7 +52,7 @@ uci commit network
 uci add network switch_vlan
 uci set network.@switch_vlan[-1].device='switch0'
 uci set network.@switch_vlan[-1].vlan='7'
-uci set network.@switch_vlan[-1].vid='106'
+uci set network.@switch_vlan[-1].vid='103'
 uci set network.@switch_vlan[-1].ports='6t 4t'
 
 uci commit network
